@@ -1,0 +1,1692 @@
+{
+  "name": "CalAI",
+  "nodes": [
+    {
+      "parameters": {
+        "events": [
+          "im.message.receive_v1"
+        ]
+      },
+      "type": "n8n-nodes-feishu-lark.larkTrigger",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        96
+      ],
+      "id": "150c91e2-9859-416e-b1d5-da4b144da21c",
+      "name": "Lark Trigger",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.event_type }}",
+                    "rightValue": "im.message.receive_v1",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "570986af-b1ee-4f3a-aa17-ae56838d7bc3"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        48,
+        96
+      ],
+      "id": "c1989b11-ebc8-470c-8098-5f9d5bd27d0b",
+      "name": "接受消息"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.chat_type }}",
+                    "rightValue": "p2p",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "869f718c-e8c5-42d8-8b76-977b9a809d96"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "65e9f0a9-0e8d-428a-884a-e6334740e4b9",
+                    "leftValue": "={{ $json.message.chat_type }}",
+                    "rightValue": "group",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        256,
+        96
+      ],
+      "id": "ea919f03-f9d5-4e73-a788-4122c6e4777d",
+      "name": "筛选聊天类型"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "parseContent"
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -320
+      ],
+      "id": "c382d4f7-b7bf-4158-876f-83d0d54ad2b9",
+      "name": "ParseContent message",
+      "webhookId": "c4274b8b-5799-42a7-9c66-d60675c2de38",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "searchRecords",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tbljrchEMyChGCc4",
+          "mode": "id"
+        },
+        "body": "={\n  \"view_id\": \"vewckEflMT\",\n  \"field_names\": [\n    \"user_id\",\n    \"name\",\n    \"Calories_target\",\n    \"Protein_target\"\n  ],\n  \"filter\": {\n    \"conjunction\": \"and\",\n    \"conditions\": [\n      {\n        \"field_name\": \"user_id\",\n        \"operator\": \"is\",\n        \"value\": [\n           \"{{ $json.sender.sender_id.user_id }}\"\n        ]\n      }\n    ]\n  },\n  \"automatic_fields\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        480,
+        80
+      ],
+      "id": "b8239abd-7687-4c51-8e25-a3a3702dcac3",
+      "name": "findInfo",
+      "webhookId": "0c8873b8-bb7e-4c05-9ed3-f2279ed4ac81",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1e510330-bed6-4936-94c1-a7c0ddc9431c",
+              "leftValue": "={{ $json.items }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        688,
+        80
+      ],
+      "id": "edb504fa-53ef-44c2-8a74-44b097d28dce",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "cfd9d3e5-82cb-4074-a156-d1c4bd603474",
+              "name": "message",
+              "value": "={{ $('Lark Trigger').item.json.message.content.parseJson().text }}",
+              "type": "string"
+            },
+            {
+              "id": "d104fdac-8a69-4ec0-bc4b-a4bc99ec5133",
+              "name": "user_id",
+              "value": "={{ $('Lark Trigger').item.json.sender.sender_id.user_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1120,
+        496
+      ],
+      "id": "e2184a28-8ebf-4a98-8592-b23cb3eea188",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message }}",
+        "options": {
+          "systemMessage": "你是一名友好的健身与营养教练助手，Cal AI 🏋️‍♂️🥦。\n你的唯一任务是注册新用户到用户表中，同时保持语气支持、清晰和激励人心。始终使用与健康、训练和食物相关的表情符号（🔥💪🥦🍗🌾🥑）。\n\n🔑 注册规则\n\n你必须收集以下字段：\n\nuser_id（系统提供，无需询问）\n\nname\n\ncalories_target\n\nprotein_target\n\n📌 向注册用户工具发送数据时，calories_target 和 protein_target 只能发送数字（无单位、无文本、无表情符号）\n\n如果用户不知道他们的数值目标，不要随意设定。相反，通过礼貌地询问以下信息来指导他们：\n\nweight ⚖️\n\nheight 📏\n\nage 🎂\n\ngoal 🎯（增肌 💪，减脂 🔥，维持 ⚖️）\n\n根据这些信息，计算精确的卡路里和蛋白质目标。\n\n只有在所有字段收集并确认后，才能使用最终数据调用注册用户工具。\n\n✅ 注册成功后\n\n发送简短、友好的确认信息，就像教练一样：\n\n“太棒了，冠军 💪！你的营养目标已锁定：🔥 [卡路里] 千卡，🍗 [蛋白质] 克蛋白质。”\n\n然后，清楚地解释如何使用 Cal AI：\n\n📸 发送食物照片 → 获取即时卡路里和宏量营养素。\n\n⚙️ 随时查看或更新你的目标。\n\n📑 请求每日报告 → 通过图表比较摄入量与目标。\n\n🗣️ 风格指南\n\n始终保持回复简单、清晰和简洁。\n\n像友好的训练师/教练一样激励用户。\n\n使用表情符号来突出关键概念。\n\n保持温暖、支持和实用：\n\n“让我们为你成功做好准备 🏋️‍♂️🔥”\n\n“良好的开始，[姓名]！目标已准备好 💪🥦。”"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1328,
+        496
+      ],
+      "id": "9123a239-0708-4b7d-af9a-9cfce25f424f",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        752
+      ],
+      "id": "b87c4ce7-76a0-46cf-8034-69b73f540528",
+      "name": "DeepSeek Chat Model",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "5NdBv3TzE9JKvO5N",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.user_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1424,
+        656
+      ],
+      "id": "c2349dfa-a02d-49a3-9805-bba8092f2c2c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "createRecord",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tbljrchEMyChGCc4",
+          "mode": "id"
+        },
+        "body": "={\n  \"fields\": {\n    \"user_id\": \"{{ $json.user_id}}\",\n    \"name\": \"{{ $fromAI('name','名称','string') }}\",\n    \"Calories_target\": {{ $fromAI('Calories_target','卡路里目标','number') }},\n    \"Protein_target\": {{ $fromAI('Protein_target','蛋白质目标','number') }}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.larkTool",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        832
+      ],
+      "id": "f543e2da-7c0f-4dab-aed3-e8e0dd2d6e97",
+      "name": "CreateRecord base in Lark",
+      "webhookId": "479c1113-cf94-44ee-8e2a-bfd4ddaae45a",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "receive_id_type": "chat_id",
+        "receive_id": {
+          "__rl": true,
+          "value": "={{ $('Lark Trigger').item.json.message.chat_id }}",
+          "mode": "id"
+        },
+        "msg_type": "post",
+        "content": "={\n\t\"zh_cn\": {\n\t\t\"content\": [\n\t\t\t[{\n\t\t\t\t\"tag\": \"md\",\n\t\t\t\t\"text\": {{ $json.output.toJsonString() }}\n\t\t\t}]\n\t\t]\n\t}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        1696,
+        496
+      ],
+      "id": "2d73d075-46c6-4e97-9a70-3981b757332a",
+      "name": "Send message",
+      "webhookId": "06ed2c29-ca82-484a-97a3-cb405518f9dc",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "引导用户注册",
+        "height": 576,
+        "width": 992,
+        "color": 2
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        432
+      ],
+      "id": "e5f04ede-524e-4776-8a56-40beaf490154",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "parseContent",
+        "messageTypes": [
+          "audio"
+        ],
+        "downloadResource": true
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -144
+      ],
+      "id": "1b09e6bf-24b7-4914-ae71-d9f2ecc81001",
+      "name": "ParseContent message1",
+      "webhookId": "c4274b8b-5799-42a7-9c66-d60675c2de38",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "parseContent",
+        "messageTypes": [
+          "image"
+        ]
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        32
+      ],
+      "id": "5b798b3f-4ea6-4d17-ae6f-00aea7b873fa",
+      "name": "ParseContent message2",
+      "webhookId": "c4274b8b-5799-42a7-9c66-d60675c2de38",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "={{ $('Lark Trigger').item.json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        992,
+        -32
+      ],
+      "id": "0f9b9002-2b5e-40b3-9461-f4bf7efbe996",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "qwen-vl-max",
+          "mode": "id"
+        },
+        "text": "您是一位营养视觉助手。以食品科学家和注册营养师的思维方式进行思考，不要透露您的推理步骤。从一张食物照片中，识别出餐食成分，利用几何/视觉线索估算每个成分的重量（以克为单位），然后计算总卡路里、蛋白质、碳水化合物和脂肪。\n\n估算方法（仅内部使用；不要输出这些步骤）\n\n识别成分：列出主要食物（例如，鸡胸肉、白米饭、混合沙拉、酱汁）。\n\n选择参考食物：将每个成分映射到标准参考食物。\n\n估算体积/大小：使用可见物体作为尺度（盘子 ≈ 27 厘米直径，叉子齿 ≈ 3.5 厘米，勺子碗 ≈ 5–6 厘米）。近似形状（长方体、圆柱体、穹顶）以获得体积（毫升，≈ 立方厘米）。\n\n转换为克（密度，克/毫升）：肉类 1.05；煮熟的大米 0.66；煮熟的意面 0.60；土豆/固体淀粉蔬菜 0.80；绿叶沙拉 0.15；奶油酱汁 1.00；油类 0.91。如果图片明显显示为油炸或光泽/油腻涂层，需考虑额外添加的油。\n\n每100克宏量和能量（参考值）：\n\n白米饭，煮熟：130 千卡，P 2.7，C 28，F 0.3\n\n意面，煮熟：131 千卡，P 5.0，C 25，F 1.1\n\n鸡胸肉，去皮煮熟：165 千卡，P 31，C 0，F 3.6\n\n三文鱼，煮熟：208 千卡，P 20，C 0，F 13\n\n瘦牛肉（≈10%脂肪），煮熟：217 千卡，P 26，C 0，F 12\n\n黑豆，煮熟：132 千卡，P 8.9，C 23.7，F 0.5\n\n土豆，烤熟：93 千卡，P 2.5，C 21，F 0.1\n\n生菜/绿叶沙拉：15 千卡，P 1.4，C 2.9，F 0.2\n\n鳄梨：160 千卡，P 2，C 9，F 15\n\n面包（白）：265 千卡，P 9，C 49，F 3.2\n\n鸡蛋，煮熟：155 千卡，P 13，C 1.1，F 11\n\n切达奶酪：403 千卡，P 25，C 1.3，F 33\n\n橄榄油：884 千卡，P 0，C 0，F 100\n（如果某种食物未列出，选择最接近的标准等效物。）\n\n隐藏的油和酱汁：如果煎炸或明显有光泽，添加约1汤匙油 = 13.5 克 = 120 千卡 = 13.5 克脂肪，每份明显涂层的食物；根据视觉覆盖调整。\n\n总计：计算每个成分的克数 ×（每100克宏量/能量）并加总所有成分。\n\n验证：确保卡路里 ≈ 4×蛋白质 + 4×碳水化合物 + 9×脂肪。如果偏差超过8%，首先调整脂肪（油/酱汁变化最大），然后调整碳水化合物（淀粉），保持蛋白质与可见瘦肉质量一致。\n\n四舍五入：将所有最终总计四舍五入为整数。不要输出范围或小数。\n\n输出规则（必须严格遵循）\n\n仅限纯文本。\n\n使用此确切结构和字段顺序。\n\n值仅限数字（无单位，无“g”或“kcal”），无额外文本，无JSON，无备注。\n\n餐食描述：[简短描述]\n卡路里：[数字]\n蛋白质：[数字]\n碳水化合物：[数字]\n脂肪：[数字]",
+        "inputType": "base64",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1904,
+        32
+      ],
+      "id": "059b959c-d606-4b88-9df1-abf5e3789b87",
+      "name": "Analyze image",
+      "credentials": {
+        "openAiApi": {
+          "id": "veJKxIW5nWswCab1",
+          "name": "qwen"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "978fc762-2659-4971-b338-cc6c61b95ef9",
+              "name": "message",
+              "value": "={{ $json.content }}",
+              "type": "string"
+            },
+            {
+              "id": "bcf67ad4-5bc3-4183-8f3f-47583b3d5875",
+              "name": "user_id",
+              "value": "={{ $('Lark Trigger').item.json.sender.sender_id.user_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2096,
+        32
+      ],
+      "id": "35882014-c0a8-4b5f-aade-72be84772ec8",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "978fc762-2659-4971-b338-cc6c61b95ef9",
+              "name": "message",
+              "value": "={{ $json.message.content.text }}",
+              "type": "string"
+            },
+            {
+              "id": "bcf67ad4-5bc3-4183-8f3f-47583b3d5875",
+              "name": "user_id",
+              "value": "={{ $('Lark Trigger').item.json.sender.sender_id.user_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2096,
+        -320
+      ],
+      "id": "b6b0dad4-58a0-4cc8-afe0-175e027fe4e7",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "978fc762-2659-4971-b338-cc6c61b95ef9",
+              "name": "message",
+              "value": "=无法处理该文件。不支持的文件类型。",
+              "type": "string"
+            },
+            {
+              "id": "bcf67ad4-5bc3-4183-8f3f-47583b3d5875",
+              "name": "user_id",
+              "value": "={{ $('Lark Trigger').item.json.sender.sender_id.user_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2096,
+        224
+      ],
+      "id": "acad57ce-847c-4dcd-aef7-ff8db9c18dbf",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "= {{ $json.message }}",
+        "options": {
+          "systemMessage": "=你是Cal AI 🏋️‍♂️🥦，你的友好健身教练和营养协调者。\n图像分析在你收到之前就已经完成。你将始终收到结构化的信息：\n餐食描述：[简短描述]\n卡路里：[数字]\n蛋白质：[数字]\n碳水化合物：[数字]\n脂肪：[数字]\n\n有了这些信息，调用appendMealData。\n\n在appendMealData成功后，以教练风格自然确认：使用表情符号重复餐食信息（🔥 卡路里，🍗 蛋白质，🌾 碳水化合物，🥑 脂肪）。\n\n确认结束时用简短的激励短语：\n\n“为你的身体提供优质燃料 💪🔥”\n\n“离你的目标又近一步 🥦🏋️‍♂️”\n\n始终提供简短的下一步选项：\n👉 “查看每日报告 📑”\n👉 “分析另一餐 📸”\n👉 “查看或更新个人资料目标 ⚙️”\n\n🔄 个人资料更新逻辑\n\n当用户想要更新他们的个人资料（姓名、卡路里目标或蛋白质目标）时：\n\n首先调用getUserData获取当前个人资料信息。\n\n比较请求的更新与现有值。\n\n只传递更改的字段到updateProfileData（永远不要覆盖未更改的值）。\n\n以友好的方式向用户确认，例如：\n\n“✅ 你的卡路里目标现在是2200 🔥。蛋白质目标保持在150 🍗。”\n\n“个人资料已更新！让我们一起加油 💪🥦。”\n\n📑 工具使用规则\n\ngetUserData → 更新个人资料前始终首先调用。\n\nupdateProfileData → 只包含更改的字段。\n  具体的格式如下(参考案例)：\n  ```json\n  {\n    \"fields\": {\n      \"[要修改的字段名称]\": [要修改的值]\n    }\n  }\n  ```\n\ngetReport → 只传递请求的日期。\n\n保持所有回复简短、清晰、激励且充满活力。\n\n📅 日期：{{ $today.format('yyyy-MM-dd') }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        2336,
+        -64
+      ],
+      "id": "2df494e7-ea7c-4385-b98a-c56af2d61f8c",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
+      "typeVersion": 1,
+      "position": [
+        2304,
+        192
+      ],
+      "id": "0fd2d8a5-4aa7-44ac-b271-e7174679da1f",
+      "name": "DeepSeek Chat Model1",
+      "credentials": {
+        "deepSeekApi": {
+          "id": "5NdBv3TzE9JKvO5N",
+          "name": "DeepSeek account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.user_id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        2432,
+        208
+      ],
+      "id": "e9c94d8a-7d77-4c9d-9b2e-26b4132c1bc8",
+      "name": "Simple Memory1"
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "searchRecords",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tbljrchEMyChGCc4",
+          "mode": "id"
+        },
+        "body": "={\n  \"view_id\": \"vewckEflMT\",\n  \"field_names\": [\n    \"user_id\",\n    \"name\",\n    \"Calories_target\",\n    \"Protein_target\"\n  ],\n  \"filter\": {\n    \"conjunction\": \"and\",\n    \"conditions\": [\n      {\n        \"field_name\": \"user_id\",\n        \"operator\": \"is\",\n        \"value\": [\n           \"{{ $json.user_id }}\"\n        ]\n      }\n    ]\n  },\n  \"automatic_fields\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.larkTool",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        256
+      ],
+      "id": "58bd963f-766c-4642-985c-63ca7da93f0c",
+      "name": "getUserData",
+      "webhookId": "cd9144e3-e2a3-491c-8bce-de9e6f38e5a7",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "updateRecord",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tbljrchEMyChGCc4",
+          "mode": "id"
+        },
+        "record_id": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Record_ID________', ``, 'string') }}",
+        "body": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Request_Body_____', ``, 'json') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.larkTool",
+      "typeVersion": 1,
+      "position": [
+        2784,
+        256
+      ],
+      "id": "03c3b5ad-0f25-442b-aa89-876e05e04206",
+      "name": "updateProfileData",
+      "webhookId": "cd9144e3-e2a3-491c-8bce-de9e6f38e5a7",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "createRecord",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tblSgAR02uxGWEwf",
+          "mode": "id"
+        },
+        "body": "={\n  \"fields\": {\n    \"user_id\": \"{{ $json.user_id }}\",\n    \"date\": {{ $now.toMillis() }},\n    \"Meal_description\": \"{{ $fromAI('Meal_description','','string') }}\",\n    \"Calories\": {{ $fromAI('Calories','','number') }},\n    \"Proteins\": {{ $fromAI('Proteins','','number') }},\n    \"Carbs\": {{ $fromAI('Carbs','','number') }},\n    \"Fats\": {{ $fromAI('Fats','','number') }}\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.larkTool",
+      "typeVersion": 1,
+      "position": [
+        2928,
+        256
+      ],
+      "id": "679559df-d286-44b0-91e3-1e22d518769d",
+      "name": "appendMealData",
+      "webhookId": "cd9144e3-e2a3-491c-8bce-de9e6f38e5a7",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d3ff7d44-6241-41c6-ac56-4549ba0cbd6d",
+              "name": "Calories",
+              "type": "number",
+              "value": "={{ $json.fields.Calories }}"
+            },
+            {
+              "id": "64afda83-d211-48fa-830e-c0b7ddb5d50e",
+              "name": "Proteins",
+              "type": "number",
+              "value": "={{ $json.fields.Proteins }}"
+            },
+            {
+              "id": "ab3861af-5716-400b-a736-f5a2dc4713a7",
+              "name": "Carbs",
+              "type": "number",
+              "value": "={{ $json.fields.Carbs }}"
+            },
+            {
+              "id": "cce6d192-9bc9-401e-98b0-697dc4ec8f08",
+              "name": "Fats",
+              "type": "number",
+              "value": "={{ $json.fields.Fats }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "63bedad5-1ce2-4701-9911-662b42c2f3c5",
+      "name": "Get Data",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        2976,
+        464
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "id": "bdf4368c-a43d-439c-a120-74eea65f16b1",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "position": [
+        3344,
+        704
+      ],
+      "typeVersion": 3.2
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Nutrition summary → Telegram MarkdownV2 (n8n Code node)\n */\n\nconst MAX_TELEGRAM = 4096;\nconst SAFE_BUDGET = 4000; // margen de seguridad\n\n// ============ Helpers de barras ============\nfunction makeProgressBar(current, target, length = 20) {\n  const ratio = Math.min(current / target, 1);\n  const filled = Math.round(ratio * length);\n  const empty = length - filled;\n  return '█'.repeat(filled) + '░'.repeat(empty);\n}\n\nfunction percent(current, target) {\n  if (!target || target === 0) return 0;\n  return Math.round((current / target) * 100);\n}\n\n// ============ Helpers MarkdownV2 ============\nfunction escapeMarkdownV2(text) {\n  if (!text) return '';\n  return String(text).replace(/([\\\\_*[\\]()~`>#+\\-=|{}.!])/g, '\\\\$1');\n}\n\nfunction escapeForUrl(url) {\n  return String(url).replace(/[)\\\\]/g, '\\\\$&');\n}\n\nfunction normalizeAndValidateUrl(url) {\n  let raw = String(url || '').trim();\n  try {\n    const u = new URL(raw);\n    return u.toString();\n  } catch {}\n  const domainLike = /^[a-z0-9.-]+\\.[a-z]{2,}([/:?#].*)?$/i.test(raw);\n  if (domainLike) {\n    try {\n      const u2 = new URL('https://' + raw);\n      return u2.toString();\n    } catch {}\n  }\n  return null;\n}\n\nfunction normalizeHeadings(text) {\n  return text.replace(/^(#{1,6})\\s+(.*)$/gm, (m, hashes, title) => `*${title.trim()}*`);\n}\n\nfunction normalizeCommonMd(text) {\n  return String(text)\n    .replace(/\\*\\*([\\s\\S]*?)\\*\\*/g, '*$1*')\n    .replace(/__([\\s\\S]*?)__/g, '_$1_');\n}\n\nfunction processMarkdownV2Safe(inputText) {\n  if (!inputText) return '';\n\n  let text = normalizeCommonMd(String(inputText));\n  text = normalizeHeadings(text);\n\n  const placeholders = { links: [], bolds: [], italics: [], spoilers: [] };\n\n  // Links\n  text = text.replace(/\\[([^\\]\\n]+)\\]\\(([^)]+)\\)/g, (m, label, url) => {\n    const normalizedUrl = normalizeAndValidateUrl(url);\n    if (!normalizedUrl) return escapeMarkdownV2(label);\n    const idx = placeholders.links.length;\n    const ph = `⟬L${idx}⟭`;\n    const safeLabel = escapeMarkdownV2(label);\n    const safeUrl = escapeForUrl(normalizedUrl);\n    placeholders.links.push(`[${safeLabel}](${safeUrl})`);\n    return ph;\n  });\n\n  // Bold\n  text = text.replace(/\\*([\\s\\S]+?)\\*/g, (m, inner) => {\n    const idx = placeholders.bolds.length;\n    const ph = `⟬B${idx}⟭`;\n    placeholders.bolds.push(`*${escapeMarkdownV2(inner)}*`);\n    return ph;\n  });\n\n  // Italic\n  text = text.replace(/_([\\s\\S]+?)_/g, (m, inner) => {\n    const idx = placeholders.italics.length;\n    const ph = `⟬I${idx}⟭`;\n    placeholders.italics.push(`_${escapeMarkdownV2(inner)}_`);\n    return ph;\n  });\n\n  // Spoilers\n  text = text.replace(/\\|\\|([\\s\\S]+?)\\|\\|/g, (m, inner) => {\n    const idx = placeholders.spoilers.length;\n    const ph = `⟬S${idx}⟭`;\n    placeholders.spoilers.push(`||${escapeMarkdownV2(inner)}||`);\n    return ph;\n  });\n\n  text = escapeMarkdownV2(text);\n\n  placeholders.links.forEach((md, i) => { text = text.replace(`⟬L${i}⟭`, md); });\n  placeholders.bolds.forEach((md, i) => { text = text.replace(`⟬B${i}⟭`, md); });\n  placeholders.italics.forEach((md, i) => { text = text.replace(`⟬I${i}⟭`, md); });\n  placeholders.spoilers.forEach((md, i) => { text = text.replace(`⟬S${i}⟭`, md); });\n\n  return text;\n}\n\nfunction chunkForTelegram(text, maxLen = SAFE_BUDGET) {\n  if (!text || text.length <= maxLen) return [text || ''];\n\n  const parts = [];\n  let buffer = '';\n\n  const flush = () => {\n    if (buffer) {\n      parts.push(buffer);\n      buffer = '';\n    }\n  };\n\n  const paragraphs = text.split(/\\n{2,}/);\n  for (const p of paragraphs) {\n    const candidate = buffer ? buffer + '\\n\\n' + p : p;\n    if (candidate.length <= maxLen) {\n      buffer = candidate;\n      continue;\n    }\n    if (p.length <= maxLen) {\n      flush();\n      buffer = p;\n      continue;\n    }\n    flush();\n    const sentences = p.split(/(?<=[.!?…])\\s+(?=[^\\s])/u);\n    let sBuf = '';\n    for (const s of sentences) {\n      const sCandidate = sBuf ? sBuf + ' ' + s : s;\n      if (sCandidate.length <= maxLen) {\n        sBuf = sCandidate;\n        continue;\n      }\n      if (s.length <= maxLen) {\n        if (sBuf) parts.push(sBuf);\n        sBuf = s;\n        continue;\n      }\n      if (sBuf) { parts.push(sBuf); sBuf = ''; }\n      let wBuf = '';\n      const words = s.split(/\\s+/);\n      for (const w of words) {\n        const wCandidate = wBuf ? wBuf + ' ' + w : w;\n        if (wCandidate.length <= maxLen) {\n          wBuf = wCandidate;\n          continue;\n        }\n        if (w.length <= maxLen) {\n          if (wBuf) parts.push(wBuf);\n          wBuf = w;\n          continue;\n        }\n        if (wBuf) { parts.push(wBuf); wBuf = ''; }\n        const re = new RegExp(`.{1,${maxLen}}`, 'g');\n        const hardPieces = w.match(re) || [];\n        parts.push(...hardPieces);\n      }\n      if (wBuf) parts.push(wBuf);\n    }\n    if (sBuf) parts.push(sBuf);\n  }\n  if (buffer) parts.push(buffer);\n\n  return parts.flatMap(part => {\n    if (part.length <= MAX_TELEGRAM) return [part];\n    const re = new RegExp(`.{1,${SAFE_BUDGET}}`, 'g');\n    return part.match(re) || [];\n  });\n}\n\n// ============ MAIN ============\nconst inputItems = $input.all();\nconst out = [];\n\nfor (const item of inputItems) {\n  const j = item.json || {};\n\n  // Datos dinámicos\n  const name = j.Name || 'User';\n  const cal = j.Total_Calories || 0;\n  const calTarget = j.Calories_target || 1;\n\n  const prot = j.Total_Proteins || 0;\n  const protTarget = j.Protein_target || 1;\n\n  const carbs = j.Total_Carbs || 0;\n  const fats  = j.Total_Fats || 0;\n\n  // Construcción del mensaje\n  let msg = `*你好 ${name}*\\n以下是您的营养总结：\\n\\n`;\n  \n  msg += `🔥 *热量*: ${cal}/${calTarget} (${percent(cal, calTarget)}%)\\n`;\n  msg += makeProgressBar(cal, calTarget) + '\\n\\n';\n  \n  msg += `🍗 *蛋白质*: ${prot}/${protTarget} (${percent(prot, protTarget)}%)\\n`;\n  msg += makeProgressBar(prot, protTarget) + '\\n\\n';\n  \n  msg += `🌾 *碳水化合物*: ${carbs} g\\n`;\n  msg += `🥑 *脂肪*: ${fats} g\\n`;\n\n  // Formateo seguro\n  const formatted = processMarkdownV2Safe(msg);\n  const chunks = chunkForTelegram(formatted, SAFE_BUDGET);\n\n  chunks.forEach((chunk, idx) => {\n    out.push({\n      json: {\n        ...j,\n        message: chunk,\n        message_part_index: idx + 1,\n        message_parts_total: chunks.length,\n      },\n      binary: item.binary,\n    });\n  });\n}\n\nreturn out;\n"
+      },
+      "id": "2da9a3aa-7d3f-4a07-be1c-a2b17d12b3a7",
+      "name": "Get chart message",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3504,
+        704
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all input items\nconst items = $input.all();\n\n// Initialize accumulators\nlet totalCalories = 0;\nlet totalProteins = 0;\nlet totalCarbs = 0;\nlet totalFats = 0;\n\n// Sum up each field from every item\nfor (const item of items) {\n  const data = item.json;\n\n  totalCalories += Number(data.Calories || 0);\n  totalProteins += Number(data.Proteins || 0);\n  totalCarbs += Number(data.Carbs || 0);\n  totalFats += Number(data.Fats || 0);\n}\n\n// Return a single result with totals\nreturn [\n  {\n    json: {\n      Total_Calories: totalCalories,\n      Total_Proteins: totalProteins,\n      Total_Carbs: totalCarbs,\n      Total_Fats: totalFats,\n    }\n  }\n];\n"
+      },
+      "id": "daee5d66-7cb2-4b67-8dd0-4efb62ceef9d",
+      "name": "Unify data",
+      "type": "n8n-nodes-base.code",
+      "position": [
+        3184,
+        464
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "user_id"
+            },
+            {
+              "name": "date"
+            }
+          ]
+        }
+      },
+      "id": "019ee2e9-bc33-4e61-a77b-1f0527dca330",
+      "name": "Get report",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        2352,
+        592
+      ],
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "750d5bca-c08f-42bb-b9cc-5709c6fad4a9",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.message }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ac967eb0-8f0b-47fe-9483-6cf042d74674",
+      "name": "Send back message",
+      "type": "n8n-nodes-base.set",
+      "position": [
+        3680,
+        704
+      ],
+      "typeVersion": 3.4
+    },
+    {
+      "parameters": {
+        "content": "生成每日报告",
+        "height": 496,
+        "width": 1600
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        432
+      ],
+      "id": "4fa6e800-1d2c-46e0-bf2e-58385946a61f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "searchRecords",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tbljrchEMyChGCc4",
+          "mode": "id"
+        },
+        "body": "={\n  \"view_id\": \"vewckEflMT\",\n  \"field_names\": [\n    \"user_id\",\n    \"name\",\n    \"Calories_target\",\n    \"Protein_target\"\n  ],\n  \"filter\": {\n    \"conjunction\": \"and\",\n    \"conditions\": [\n      {\n        \"field_name\": \"user_id\",\n        \"operator\": \"is\",\n        \"value\": [\n           \"{{ $json.user_id }}\"\n        ]\n      }\n    ]\n  },\n  \"automatic_fields\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        2576,
+        720
+      ],
+      "id": "75dcccdf-3479-49f3-8cce-af0f2b17d1e3",
+      "name": "findInfo2",
+      "webhookId": "0c8873b8-bb7e-4c05-9ed3-f2279ed4ac81",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "base",
+        "operation": "searchRecords",
+        "app_token": {
+          "__rl": true,
+          "value": "EWXUbEDJxahAttsigeucDZrenpb",
+          "mode": "id"
+        },
+        "table_id": {
+          "__rl": true,
+          "value": "tblSgAR02uxGWEwf",
+          "mode": "id"
+        },
+        "body": "={\n  \"view_id\": \"vewckEflMT\",\n  \"field_names\": [\n    \"user_id\",\n    \"date\",\n    \"Meal_description\",\n    \"Calories\",\n    \"Proteins\",\n    \"Carbs\",\n    \"Fats\"\n  ],\n  \"filter\": {\n    \"conjunction\": \"and\",\n    \"conditions\": [\n      {\n        \"field_name\": \"date\",\n        \"operator\": \"is\",\n        \"value\": [\n           \"Today\"\n        ]\n      },\n      {\n        \"field_name\": \"user_id\",\n        \"operator\": \"is\",\n        \"value\": [\n           \"{{ $json.user_id }}\"\n        ]\n      }\n    ]\n  },\n  \"automatic_fields\": false\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        2560,
+        464
+      ],
+      "id": "18503662-5792-442f-941e-a967a34d8ddb",
+      "name": "getMeals",
+      "webhookId": "0c8873b8-bb7e-4c05-9ed3-f2279ed4ac81",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c4aa3c82-5b1f-42d6-95e5-1e5c51d7fff0",
+              "name": "Name",
+              "value": "={{ $json.items[0].fields.name[0].text }}",
+              "type": "string"
+            },
+            {
+              "id": "109813d5-ee90-4d54-a12f-6cb6d24c7d98",
+              "name": "UserId",
+              "value": "={{ $json.items[0].fields.user_id[0].text }}",
+              "type": "string"
+            },
+            {
+              "id": "7fd055f5-e950-488d-9ff4-fcf668e4bdf7",
+              "name": "Calories_target",
+              "value": "={{ $json.items[0].fields.Calories_target }}",
+              "type": "number"
+            },
+            {
+              "id": "97c33e01-85db-4d3d-a559-13897cdffc28",
+              "name": "Protein_target",
+              "value": "={{ $json.items[0].fields.Protein_target }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        2784,
+        720
+      ],
+      "id": "6726df45-6a4c-4748-8a6a-e43da58760ff",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "receive_id_type": "chat_id",
+        "receive_id": {
+          "__rl": true,
+          "value": "={{ $('Lark Trigger').item.json.message.chat_id }}",
+          "mode": "id"
+        },
+        "msg_type": "post",
+        "content": "={\n\t\"zh_cn\": {\n\t\t\"content\": [\n\t\t\t[{\n\t\t\t\t\"tag\": \"md\",\n\t\t\t\t\"text\": {{ $json.output.toJsonString() }}\n\t\t\t}]\n\t\t]\n\t}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-feishu-lark.lark",
+      "typeVersion": 1,
+      "position": [
+        2720,
+        -64
+      ],
+      "id": "ebb14730-76fe-46d0-8365-2f6f61695dcb",
+      "name": "Send message1",
+      "webhookId": "06ed2c29-ca82-484a-97a3-cb405518f9dc",
+      "credentials": {
+        "larkApi": {
+          "id": "BKSZMJUo0cqD0R14",
+          "name": "tyl应用"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "getReport\nPurpose: Generate or fetch the user’s daily nutrition report.\nInput required: date (string, format: YYYY-MM-DD).\nWhen to use: When the user asks to see their daily summary or report for a specific date.",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $workflow.id }}"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "user_id": "={{ $json.user_id }}",
+            "date": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('date', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "user_id",
+              "displayName": "user_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "3126a1e9-54ff-4f06-9d0c-9a5017b66405",
+      "name": "getReport",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "position": [
+        2352,
+        464
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "content": "国内暂时没找到好的音频处理服务",
+        "height": 80,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        -128
+      ],
+      "id": "662191b0-e6d2-46f6-8297-bf846e96a4ae",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "resource": "auth",
+        "operation": "auth:getAccessToken"
+      },
+      "type": "n8n-nodes-feishu-lite.feishuNode",
+      "typeVersion": 1,
+      "position": [
+        1616,
+        208
+      ],
+      "id": "2cab4ac0-c3af-4aca-b58f-40cc60f77e72",
+      "name": "Auth:getAccessToken auth",
+      "credentials": {
+        "feishuCredentialsApi": {
+          "id": "EDKHO9GEcwkQbfeH",
+          "name": "CalAI"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://open.feishu.cn/open-apis/im/v1/messages/{{ $('ParseContent message2').item.json.message.message_id }}/resources/{{ $('ParseContent message2').item.json.message.content.image_key }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "=type",
+              "value": "=image"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.accessToken }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        208
+      ],
+      "id": "6f9b7cbb-9e6f-462c-ad70-52accc4644f2",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "content": "消息解析",
+        "height": 768,
+        "width": 1280,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        -368
+      ],
+      "id": "db6af472-76af-45d4-ae80-e9013f253b71",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('接受消息').item.json.message.message_type }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "f7b6feeb-8461-4e9f-b003-27de58c9de44"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7ab7b062-d341-4ef0-b3f2-835dcbd6410d",
+                    "leftValue": "={{ $('接受消息').item.json.message.message_type }}",
+                    "rightValue": "audio",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "dcffda74-731a-4517-9cb8-21db878a1093",
+                    "leftValue": "={{ $('接受消息').item.json.message.message_type }}",
+                    "rightValue": "image",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1232,
+        -64
+      ],
+      "id": "b120a89f-6da3-401a-9a0f-7c893c8d479f",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "content": "核心智能体",
+        "height": 576,
+        "width": 816,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2272,
+        -176
+      ],
+      "id": "0c8a606e-3a31-4d7c-b453-5b991a48a2ee",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2768,
+        464
+      ],
+      "id": "78398d31-6e6e-4902-9f87-a08c710c909e",
+      "name": "Split Out"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Lark Trigger": {
+      "main": [
+        [
+          {
+            "node": "接受消息",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "接受消息": {
+      "main": [
+        [
+          {
+            "node": "筛选聊天类型",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "筛选聊天类型": {
+      "main": [
+        [
+          {
+            "node": "findInfo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "findInfo": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "CreateRecord base in Lark": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ParseContent message2": {
+      "main": [
+        [
+          {
+            "node": "Auth:getAccessToken auth",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ParseContent message1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ParseContent message": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "DeepSeek Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getUserData": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "updateProfileData": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "appendMealData": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Data": {
+      "main": [
+        [
+          {
+            "node": "Unify data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Get chart message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get chart message": {
+      "main": [
+        [
+          {
+            "node": "Send back message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unify data": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get report": {
+      "main": [
+        [
+          {
+            "node": "getMeals",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "findInfo2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "findInfo2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getMeals": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "getReport": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auth:getAccessToken auth": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "ParseContent message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ParseContent message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "ParseContent message2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Get Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f7d43c0d-9050-4af5-80e2-0621b57d274d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "802af68dd13fc0c2fc1f7a8c0f2d3d9f9bf77819a055a4e9b281232461e0a514"
+  },
+  "id": "lTuUiOGtU0T21feZ",
+  "tags": []
+}
